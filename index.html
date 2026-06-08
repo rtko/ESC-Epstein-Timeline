@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESC's Epstein Series — Chronological Timetable</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #1a1a18;
+    background: #ffffff;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* ── Header ── */
+  .pub-header {
+    border-bottom: 2px solid #1a1a18;
+    padding-bottom: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .pub-label {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: .5rem;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: .6rem;
+    letter-spacing: -.3px;
+  }
+  .subtitle {
+    font-size: 16px;
+    color: #444;
+    font-style: italic;
+    margin-bottom: .8rem;
+  }
+  .meta {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    color: #888;
+  }
+
+  /* ── Introduction ── */
+  .intro {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.75;
+    margin-bottom: 2rem;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid #c8a84b;
+    background: #fdf9f0;
+  }
+  .intro p + p { margin-top: .75rem; }
+
+  /* ── Legend ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-bottom: 2rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    color: #555;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ── Decade blocks ── */
+  .decade-block { margin-bottom: 2.5rem; }
+
+  .decade-label {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #888;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+    margin-bottom: 1rem;
+  }
+
+  /* ── Event rows ── */
+  .event-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1px;
+  }
+
+  .event-date {
+    width: 100px;
+    min-width: 100px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    color: #999;
+    padding: 12px 12px 12px 0;
+    text-align: right;
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+
+  .event-gutter {
+    width: 22px;
+    min-width: 22px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 16px;
+  }
+  .event-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 1px #ccc;
+  }
+  .event-line {
+    width: 1px;
+    flex: 1;
+    background: #e0e0e0;
+    margin-top: 4px;
+  }
+
+  .event-card {
+    flex: 1;
+    padding: 10px 14px 12px;
+    margin-bottom: 6px;
+    border-left: 3px solid #e0e0e0;
+    background: #fafafa;
+  }
+
+  .event-tag {
+    display: inline-block;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+  }
+
+  .tag-finance   { background: #ddeeff; color: #1a4f8a; }
+  .tag-intel     { background: #eeeaff; color: #3d2e9e; }
+  .tag-network   { background: #e0f5ec; color: #145c38; }
+  .tag-currency  { background: #fff4dc; color: #6b3d08; }
+  .tag-research  { background: #fdeee8; color: #7a2d14; }
+  .tag-personnel { background: #fce8f2; color: #7a1d4a; }
+
+  .event-card.cat-finance   { border-left-color: #2d7dd2; }
+  .event-card.cat-intel     { border-left-color: #6b5ce7; }
+  .event-card.cat-network   { border-left-color: #1d9e75; }
+  .event-card.cat-currency  { border-left-color: #d4881a; }
+  .event-card.cat-research  { border-left-color: #d85a30; }
+  .event-card.cat-personnel { border-left-color: #d4537e; }
+
+  .dot-finance   { background: #2d7dd2; box-shadow: 0 0 0 1px #2d7dd2; }
+  .dot-intel     { background: #6b5ce7; box-shadow: 0 0 0 1px #6b5ce7; }
+  .dot-network   { background: #1d9e75; box-shadow: 0 0 0 1px #1d9e75; }
+  .dot-currency  { background: #d4881a; box-shadow: 0 0 0 1px #d4881a; }
+  .dot-research  { background: #d85a30; box-shadow: 0 0 0 1px #d85a30; }
+  .dot-personnel { background: #d4537e; box-shadow: 0 0 0 1px #d4537e; }
+
+  .event-title {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1a1a18;
+    margin-bottom: 4px;
+    line-height: 1.35;
+  }
+  .event-desc {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 5px;
+  }
+  .event-source {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    color: #999;
+    font-style: italic;
+  }
+
+  /* ── Footer ── */
+  .pub-footer {
+    border-top: 1px solid #ddd;
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    color: #888;
+    line-height: 1.6;
+  }
+  .pub-footer a { color: #888; }
+
+  @media (max-width: 520px) {
+    body { padding: 1.5rem 1rem 3rem; }
+    h1 { font-size: 22px; }
+    .event-date { width: 72px; min-width: 72px; font-size: 10px; }
+    .event-gutter { display: none; }
+    .event-card { border-left-width: 3px; }
+  }
+
+  @media print {
+    body { max-width: 100%; padding: 1cm; }
+    .event-card { break-inside: avoid; }
+    .decade-block { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="pub-header">
+  <p class="pub-label">Reference document</p>
+  <h1>ESC's Epstein Series — Chronological Timetable</h1>
+  <p class="subtitle">Key events documented across eight articles at escapekey.substack.com</p>
+  <p class="meta">Compiled June 2026 &nbsp;·&nbsp; All events sourced from primary correspondence cited in ESC's articles</p>
+</header>
+
+<div class="intro">
+  <p>This timetable covers the full span of events documented in ESC's eight-article Epstein series: <em>Epstein</em>, <em>Epstein II</em>, <em>Epstein III</em>, <em>Maxwell</em>, <em>Epstein's Seven</em>, <em>Clearing Epstein</em>, <em>Switchboard Operator</em>, and <em>The Epstein/Bannon Interview</em>. Events are drawn from primary correspondence released by the US Department of Justice in 2025–2026, from JPMorgan Exhibit 144 (produced in civil litigation), and from Senate Finance Committee documents.</p>
+  <p>ESC's central argument is that Epstein functioned not as a socialite or even a blackmailer, but as a <strong>switchboard operator</strong> — a coordination node routing connections, intelligence, personnel, and financial architecture across finance, governance, and intelligence networks simultaneously, owned by none of them and therefore useful to all. The timetable traces that function from its intellectual origins in the 1950s through to its institutionalisation by 2019.</p>
+  <p>Mainstream coverage of the Epstein files has been extensive but consistently shallow in one specific way: it stops at the scandal layer. The names, the flights, the island, the trafficking operation, the powerful connections — all reported accurately, all framed as evidence of personal corruption among the wealthy and powerful. What that framing produces is outrage, demands for accountability, and eventually resignations and hearings — none of which touches the institutional architecture the correspondence documents. ESC's eight articles follow the threads mainstream outlets left on the floor: the digital currency design work running from 2011 to 2017; the intelligence dimension centred on Ehud Barak, whose correspondence alone runs to thousands of documents with almost no serious mainstream analysis; the Rothschild chain of command; and the impact investing architecture connecting the JPMorgan correspondence to the SDG financing framework now operating across most of the world's central banks. This timetable is a reading guide to that deeper record.</p>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#2d7dd2"></div>Finance / impact investing</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#6b5ce7"></div>Intelligence channel</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1d9e75"></div>Network / credentialing</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#d4881a"></div>Digital currency</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#d85a30"></div>Research funding</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#d4537e"></div>Personnel placement</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<div class="decade-block">
+  <div class="decade-label">1950s – 1970s: Intellectual foundations</div>
+
+  <div class="event-row">
+    <div class="event-date">1951</div>
+    <div class="event-gutter"><div class="event-dot dot-research"></div><div class="event-line"></div></div>
+    <div class="event-card cat-research">
+      <span class="event-tag tag-research">Research</span>
+      <p class="event-title">Robert Maxwell acquires Pergamon Press</p>
+      <p class="event-desc">Builds from 40 to 400+ academic journals, becoming the main commercial publisher of general systems theory, cybernetics, and Club of Rome reports — the intellectual toolkit for governing complex societies through feedback and surveillance. Pergamon publishes Heinz von Foerster's cybernetics work, Gordon Pask's conversation theory, and multiple Club of Rome volumes including input-output analysis methods for tracking resource flows across entire economies.</p>
+      <p class="event-source">Source: Maxwell</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">1971–73</div>
+    <div class="event-gutter"><div class="event-dot dot-research"></div><div class="event-line"></div></div>
+    <div class="event-card cat-research">
+      <span class="event-tag tag-research">Research</span>
+      <p class="event-title">Project Cybersyn; Trilateral Commission founded</p>
+      <p class="event-desc">Stafford Beer builds a real-time cybernetic economy manager for Allende's Chile — the first attempt to govern a country using feedback-loop principles. Kissinger is credited with killing the experiment via the 1973 Pinochet coup. The same year, David Rockefeller founds the Trilateral Commission on Brzezinski's design to coordinate policy across the US, Europe, and Japan. Decades later, Epstein-funded AI researcher Joscha Bach emails Epstein: "Kissinger killed the Chilean experiment of building a cybernetic economy before it even started." John Brockman, also funded by Epstein: "Cybernetics never went away: it came to be everything."</p>
+      <p class="event-source">Source: Maxwell / Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">1973</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">Epstein hired to teach at the Dalton School</p>
+      <p class="event-desc">Hired by headmaster Donald Barr — father of William Barr, future US Attorney General — despite never completing a bachelor's degree. He teaches mathematics and physics at one of Manhattan's most exclusive preparatory institutions. Moves to Bear Stearns two years later.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">1976–81</div>
+    <div class="event-gutter"><div class="event-dot dot-finance"></div><div class="event-line"></div></div>
+    <div class="event-card cat-finance">
+      <span class="event-tag tag-finance">Finance</span>
+      <p class="event-title">Bear Stearns → J. Epstein &amp; Company</p>
+      <p class="event-desc">Rises to limited partner at Bear Stearns; departs 1981 to establish J. Epstein &amp; Company, claiming a minimum $1bn client threshold. Only publicly documented client: Ohio retail magnate Leslie Wexner, who transfers to Epstein a 45,000 sq ft Manhattan townhouse — said to be the largest private residence in New York — under circumstances never adequately explained. Forbes cannot verify Epstein's claimed billionaire status; yet he owns a private island, a New Mexico ranch, Paris and New York properties, and a Boeing 727 logging 600 flying hours per year.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<div class="decade-block">
+  <div class="decade-label">1980s – 1990s: Credentialing and embedding</div>
+
+  <div class="event-row">
+    <div class="event-date">Late 1980s</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network / credentialing</span>
+      <p class="event-title">David Rockefeller credentials Epstein onto Rockefeller University board and Trilateral Commission</p>
+      <p class="event-desc">Rockefeller personally appoints Epstein to the Rockefeller University board alongside Nancy Kissinger, Brooke Astor, and Nobel laureates, then personally invites him onto the Trilateral Commission. As Epstein describes in the Bannon interview: "David would say, Jeffrey, money is going to be sort of the most important things. People don't understand money. You seem to have this knack for money." This institutional passport is what Leon Black, Apollo Global founder, would later cite when asked why he trusted Epstein enough to pay him $158 million in fees — the Rockefeller University appointment as validation.</p>
+      <p class="event-source">Source: Epstein / Bannon interview</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">1990–91</div>
+    <div class="event-gutter"><div class="event-dot dot-research"></div><div class="event-line"></div></div>
+    <div class="event-card cat-research">
+      <span class="event-tag tag-research">Research</span>
+      <p class="event-title">Robert Maxwell funds Santa Fe Institute (SFI); dies surrounded by controversy, November 1991</p>
+      <p class="event-desc">$100k in 1990 plus $300k to endow the Robert Maxwell Professorship at the SFI (Santa Fe Institute), which applies complexity theory to economics and governance. His daughter Christine joins the board two months later. Maxwell dies surrounded by controversy in November 1991 and is buried in Jerusalem. Six heads of Israeli intelligence attend. Prime Minister Yitzhak Shamir: he "has done more for Israel than can today be said." Multiple former Israeli intelligence officers state publicly he worked for Mossad and distributed PROMIS software — stolen from the US DOJ (Department of Justice) and modified with a backdoor — to over twenty governments. Maxwell also used sexual blackmail involving underage girls to control political figures.</p>
+      <p class="event-source">Source: Maxwell</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">1991–92</div>
+    <div class="event-gutter"><div class="event-dot dot-research"></div><div class="event-line"></div></div>
+    <div class="event-card cat-research">
+      <span class="event-tag tag-research">Research</span>
+      <p class="event-title">Epstein becomes major Santa Fe Institute donor after Maxwell's death</p>
+      <p class="event-desc">Continues and expands the funding of complexity-theory governance research that Robert Maxwell had established. The intellectual lineage from Maxwell's Pergamon catalogue (cybernetics, systems theory, Club of Rome) runs through the SFI to the AI researchers Epstein funds in the 2000s and 2010s.</p>
+      <p class="event-source">Source: Maxwell</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">1992</div>
+    <div class="event-gutter"><div class="event-dot dot-personnel"></div><div class="event-line"></div></div>
+    <div class="event-card cat-personnel">
+      <span class="event-tag tag-personnel">Personnel</span>
+      <p class="event-title">Melanie Walker recruited; begins personnel pipeline</p>
+      <p class="event-desc">Neurosurgeon Melanie Walker meets Epstein at the Plaza Hotel. Hired as his "science adviser" in 1998, she subsequently marries Steven Sinofsky (President of Microsoft's Windows Division), is introduced to Bill Gates at a Microsoft barbecue, joins the Gates Foundation in 2006, and is placed at the World Bank as Senior Adviser to the President — with the Gates Foundation paying her salary. She later co-chairs the WEF (World Economic Forum) Future Council on neurotechnology.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">1995</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">CFR membership begins; Lynn Forester raises Epstein with Clinton</p>
+      <p class="event-desc">Epstein holds CFR (Council on Foreign Relations) membership from 1995 to 2009. In a 1995 personal letter to President Clinton after a Kennedy dinner, Lynn Forester writes that she used "fifteen seconds of access to discuss Jeffrey Epstein and currency stabilization." She is also working on government-directed capital allocation (FCC minority set-asides) — conditional capital in its earliest form.</p>
+      <p class="event-source">Source: Epstein / Bannon interview</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">1998</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">Henry Kissinger introduces Lynn Forester to Evelyn de Rothschild at Bilderberg</p>
+      <p class="event-desc">She subsequently builds the Council for Inclusive Capitalism — later the Council for Inclusive Capitalism with the Vatican — embedding social objectives into capital allocation. Epstein maintains contact with her throughout, at one point tipping a compromised New York Times journalist about her investment vehicle FirstMark Holdings. No single Rothschild branch owns him, which is precisely why all three find him useful.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">2001–11</div>
+    <div class="event-gutter"><div class="event-dot dot-intel"></div><div class="event-line"></div></div>
+    <div class="event-card cat-intel">
+      <span class="event-tag tag-intel">Intelligence</span>
+      <p class="event-title">Prince Andrew serves as UK Special Trade Envoy; shares confidential intelligence with Epstein throughout</p>
+      <p class="event-desc">As Britain's Special Representative for International Trade and Investment (2001–2011), Andrew forwards confidential reports from trade missions to Singapore, Hong Kong, China, and Vietnam. On Christmas Eve 2010, he sends Epstein a classified briefing on investment opportunities in the reconstruction of Helmand Province, Afghanistan — while British troops are on active operations. Business Secretary Vince Cable states he was "unaware of Andrew sharing information about investment opportunities" in Afghanistan.</p>
+      <p class="event-source">Source: Epstein III</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">2002</div>
+    <div class="event-gutter"><div class="event-dot dot-research"></div><div class="event-line"></div></div>
+    <div class="event-card cat-research">
+      <span class="event-tag tag-research">Research</span>
+      <p class="event-title">MIT donations begin; Minsky, Ito, Lloyd funded</p>
+      <p class="event-desc">At least $850k to MIT directed toward Marvin Minsky (co-founder of the MIT AI Laboratory and described as Epstein's "closest friend at MIT"), Media Lab director Joi Ito, and physicist Seth Lloyd. Minsky is one of the four original architects of the AI field. The MIT connection extends to Ben Goertzel's OpenCog AGI (Artificial General Intelligence) project, to Joscha Bach's cognitive architecture work in Berlin (MicroPsi), and to the Digital Currency Initiative where Gary Gensler later teaches.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">2002–17</div>
+    <div class="event-gutter"><div class="event-dot dot-research"></div><div class="event-line"></div></div>
+    <div class="event-card cat-research">
+      <span class="event-tag tag-research">Research</span>
+      <p class="event-title">Epstein funds Ben Goertzel's OpenCog AGI project</p>
+      <p class="event-desc">Goertzel's 2014 book acknowledges: "Jeffrey Epstein, whose visionary funding of my AGI research has helped me through a number of tight spots over the years." OpenCog is a domain-agnostic AGI framework applicable to any classification task against any criteria — the same architectural principle now deployed by the BIS (Bank for International Settlements) in Projects AISE, Gaia, and Aurora for scanning corporate disclosures, processing climate-related financial data, and applying federated AI across institutional datasets.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<div class="decade-block">
+  <div class="decade-label">2006–2010: Control from prison</div>
+
+  <div class="event-row">
+    <div class="event-date">2006</div>
+    <div class="event-gutter"><div class="event-dot dot-finance"></div><div class="event-line"></div></div>
+    <div class="event-card cat-finance">
+      <span class="event-tag tag-finance">Finance</span>
+      <p class="event-title">Martin Nowak's Harvard evolutionary dynamics programme funded: $6.5 million</p>
+      <p class="event-desc">Funds the Programme for Evolutionary Dynamics — the mathematical modelling of how populations of agents respond to incentive structures, how cooperation and defection propagate through networks under selective pressure. ESC: "The theoretical basis for designing conditionality that shapes behaviour at scale." Nowak hosts the May 2018 Sunday afternoon gathering at which Summers, cryptographers, AI researchers, and the future SEC (Securities and Exchange Commission) chairman Gary Gensler converge.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">2008</div>
+    <div class="event-gutter"><div class="event-dot dot-finance"></div><div class="event-line"></div></div>
+    <div class="event-card cat-finance">
+      <span class="event-tag tag-finance">Finance</span>
+      <p class="event-title">Convicted; advises Bear Stearns / JPMorgan from his Palm Beach prison cell</p>
+      <p class="event-desc">Eighteen-month sentence for child prostitution. From his cell, Epstein works two phones simultaneously: Bear Stearns president on one line, JPMorgan on the other. The following day he calls a contact at the Treasury Department in Washington. JPMorgan's Jes Staley — head of the investment bank — writes to Epstein while he is incarcerated: "Hey boss, We just got done with Jamie's off site." The "boss" is Epstein. The "Jamie" is Jamie Dimon, JPMorgan's CEO. Staley is reporting upward to a man in a prison cell. Bannon interview, 2019: "I was actually going between two phones talking to Bear Stearns and JP Morgan at the same time."</p>
+      <p class="event-source">Source: Switchboard Operator / Bannon interview</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Jun–Jul 2008</div>
+    <div class="event-gutter"><div class="event-dot dot-finance"></div><div class="event-line"></div></div>
+    <div class="event-card cat-finance">
+      <span class="event-tag tag-finance">Finance</span>
+      <p class="event-title">Epstein manages Staley's JPMorgan compensation from prison</p>
+      <p class="event-desc">On 16 July, Staley asks Epstein how much JPMorgan should pay him. Epstein replies with a precise negotiating strategy: "Tell him a one million dollar increase to 25 million… Do Not give in." On 31 July, while still incarcerated, Staley updates Epstein on the outcome. The JPMorgan compliance review later filed in litigation confirms Staley called Epstein "boss" and forwarded confidential internal documents, seeking direction on hiring, compensation, strategy, and presentation.</p>
+      <p class="event-source">Source: Switchboard Operator</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Aug 2009</div>
+    <div class="event-gutter"><div class="event-dot dot-research"></div><div class="event-line"></div></div>
+    <div class="event-card cat-research">
+      <span class="event-tag tag-research">Research</span>
+      <p class="event-title">Epstein's Seven: post-prison research programme laid out, four months after release</p>
+      <p class="event-desc">Email to Brockman, Barnaby Marsh, Lisa Randall, Victoria Stodden, and one still-classified recipient: seven research gatherings to be fully funded over the following year. Topics: (1) Evolutionary Code Dynamics, including cryptography and genetics; (2) Synthetic General Intelligence — Minsky, Goertzel; (3) Conference on Power — Barak, Blair, Summers, Bloomberg; (4) The World Financial System — Dimon, Staley, Seth Lloyd; (5) Power Laws — Gell-Mann, Geoffrey West; (6) Why Happiness Is Overrated; (7) Music and the Brain. Marsh annotates: "Control of the masses via technology/communications." Randall notes that Power and Finance topics are "interchangeable." The still-classified respondent suggests a Manhattan Project approach and playing on scientific narcissism. Epstein's top two priorities: "codes and financial" — cryptography and financial system redesign.</p>
+      <p class="event-source">Source: Epstein's Seven</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Aug–Sep 2009</div>
+    <div class="event-gutter"><div class="event-dot dot-finance"></div><div class="event-line"></div></div>
+    <div class="event-card cat-finance">
+      <span class="event-tag tag-finance">Finance</span>
+      <p class="event-title">Epstein manages Staley's promotion to sole CEO of JPMorgan investment bank</p>
+      <p class="event-desc">"I am told you are on track" (3 Sep). "Steves really a dead man walking" (11 Sep, on Steve Black). Epstein scripts Staley's presentation in three numbered parts. Two days later, Staley forwards the draft organisational announcement to Epstein as "FYI" before its internal release. On 18 October, Epstein explains the arrangement: "Feel free to call often, it is difficult for the quarterback to see the playing field. That's why he calls up to the box." He assigns himself the box.</p>
+      <p class="event-source">Source: Switchboard Operator</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Aug 2009</div>
+    <div class="event-gutter"><div class="event-dot dot-intel"></div><div class="event-line"></div></div>
+    <div class="event-card cat-intel">
+      <span class="event-tag tag-intel">Intelligence</span>
+      <p class="event-title">Mandelson emails Epstein from Rothschild country house in Buckinghamshire</p>
+      <p class="event-desc">Peter Mandelson — Baron Mandelson, former European Commissioner for Trade, architect of New Labour — maintains continuous contact with Epstein after the 2008 conviction. In August 2009 he emails from a Rothschild estate, noting the casual initial "R" for the host: "Rothschilds seem to own large part of Bucks." In July 2010 he writes from Waddesdon Manor — which will later host the Stranded Assets Forums from 2014 — updating Epstein on his memoir proofs, Deutsche Bank offer, and Glencore approaches.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<div class="decade-block">
+  <div class="decade-label">2010–2012: Architecture built</div>
+
+  <div class="event-row">
+    <div class="event-date">May 2010</div>
+    <div class="event-gutter"><div class="event-dot dot-intel"></div><div class="event-line"></div></div>
+    <div class="event-card cat-intel">
+      <span class="event-tag tag-intel">Intelligence</span>
+      <p class="event-title">Mandelson passes live UK government intelligence to Epstein while serving as Business Secretary</p>
+      <p class="event-desc">A £20bn asset sales memo sent to the Prime Minister forwarded to Epstein; Treasury–Summers meeting minutes forwarded within minutes of receipt; advance notice of the €500bn euro bailout hours before public announcement; notification of Gordon Brown's resignation before it happened. Mandelson also advises JPMorgan's Jamie Dimon to "mildly threaten" the Chancellor over the bankers' bonus tax. He receives $75,000 from Epstein-linked accounts during this period. Within two days of the May 2010 change of government, Epstein writes to Jes Staley about a Deutsche Bank position for Mandelson worth £4–10m per year for his ability to "access governments, families and corporations."</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Jun 2010</div>
+    <div class="event-gutter"><div class="event-dot dot-finance"></div><div class="event-line"></div></div>
+    <div class="event-card cat-finance">
+      <span class="event-tag tag-finance">Finance</span>
+      <p class="event-title">Giving Pledge launched by Buffett and Gates; Epstein files the press release</p>
+      <p class="event-desc">57 billionaire families commit to a moral pledge to give — no legal structure, no pooled capital, no investment vehicle, no returns. Epstein has the 8 December 2010 press release in his files and is already designing the mechanism to convert those pledges into structured, conditional capital flows.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Nov 2010</div>
+    <div class="event-gutter"><div class="event-dot dot-intel"></div><div class="event-line"></div></div>
+    <div class="event-card cat-intel">
+      <span class="event-tag tag-intel">Intelligence</span>
+      <p class="event-title">Prince Andrew introduces Epstein to the UAE Crown Prince during official state visit</p>
+      <p class="event-desc">During an official state visit conducted with the Queen, Prince Philip, and Foreign Secretary William Hague, Andrew emails Epstein: "You are in big time. He thinks you are great and would like to introduce you to Sheikh Mohammed, the Crown Prince" — now President of the United Arab Emirates.</p>
+      <p class="event-source">Source: Epstein III</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Dec 2010</div>
+    <div class="event-gutter"><div class="event-dot dot-intel"></div><div class="event-line"></div></div>
+    <div class="event-card cat-intel">
+      <span class="event-tag tag-intel">Intelligence</span>
+      <p class="event-title">Andrew sends classified Helmand Province briefing to Epstein on Christmas Eve</p>
+      <p class="event-desc">A confidential briefing on investment opportunities in the reconstruction of Helmand Province, Afghanistan, forwarded while British troops are on active operations in the region. Business Secretary Vince Cable states he was "unaware" of Andrew sharing this information.</p>
+      <p class="event-source">Source: Epstein III</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Feb 2011</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">Epstein routes private phone line from Israeli Defence Minister to former Treasury Secretary</p>
+      <p class="event-desc">Emails Summers: "home tel no. [redacted]. ehud… please keep very private… expecting your call." Summers replies from his BlackBerry at 10:39 PM: "Will call tmrw morn this time." A former US Treasury Secretary calling the Israeli Defence Minister at home on a private line, arranged by Epstein, with confirmation routed back to verify the connection.</p>
+      <p class="event-source">Source: Epstein III</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Feb 2011</div>
+    <div class="event-gutter"><div class="event-dot dot-finance"></div><div class="event-line"></div></div>
+    <div class="event-card cat-finance">
+      <span class="event-tag tag-finance">Finance</span>
+      <p class="event-title">Epstein designs Gates donor-advised fund with JPMorgan's Jes Staley</p>
+      <p class="event-desc">Complete blueprint: minimum $100m gift, IRS auditor on site full time, capacity for "funky assets" including sub-S corporations, restricted stock, art. "Done right its 100 billion dollars in 2 years. The tension is making money from a Charitable Org. Therefore the money making parts need to be arms length." JPMorgan's compliance team asks structured questions: Epstein defines the architecture. The bank internally names the initiative "Project Molecule."</p>
+      <p class="event-source">Source: Epstein / Switchboard Operator</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Feb–Aug 2011</div>
+    <div class="event-gutter"><div class="event-dot dot-finance"></div><div class="event-line"></div></div>
+    <div class="event-card cat-finance">
+      <span class="event-tag tag-finance">Finance</span>
+      <p class="event-title">Mary Erdoes (CEO, $2 trillion JPMorgan Asset Management) joins Project Molecule</p>
+      <p class="event-desc">Erdoes emails Epstein from vacation in Colorado with structured questions on fund architecture. He defines the design: no foundation input on investments, donors choose from custom portfolios or predefined silos, offshore arm especially for vaccines, billions in the first two years, tens of billions by year four. Erdoes sends a formal presentation deck eleven days later. The resulting product — the Global Health Investment Fund — raises $108m, with the IFC (International Finance Corporation, the World Bank's private sector arm) and Gates Foundation participating. It becomes "the first example of a global health investor with a double bottom line" and the proof of concept for the entire SDG (Sustainable Development Goals) financing architecture.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">28 Oct 2011</div>
+    <div class="event-gutter"><div class="event-dot dot-finance"></div><div class="event-line"></div></div>
+    <div class="event-card cat-finance">
+      <span class="event-tag tag-finance">Finance</span>
+      <p class="event-title">OPIC approves $285m to impact investing funds — same day as Gates Foundation call</p>
+      <p class="event-desc">On 28 October, OPIC (Overseas Private Investment Corporation, the US government's development finance institution) approves the first major US institutional commitment to impact investing — $285m across six funds. The same day, JPMorgan invites Epstein to a call with the Gates Foundation deputy director on "a unique new impact investment product" — given Epstein's "involvement in the area." The Secretary of State who approved the taxpayer funding, Hillary Clinton, is the same person at whose foundation the impact investing framework had been publicly launched two years earlier.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Jan 2012</div>
+    <div class="event-gutter"><div class="event-dot dot-currency"></div><div class="event-line"></div></div>
+    <div class="event-card cat-currency">
+      <span class="event-tag tag-currency">Digital currency</span>
+      <p class="event-title">Davos: Epstein tasks contacts to find alternative currency groups</p>
+      <p class="event-desc">Birthday greeting from a Davos contact receives a tasking order: "find groups for code breaking and alternative currencies." Five days later, Barnaby Marsh — the currency researcher who annotated Epstein's Seven — meets Epstein privately to discuss alternative currency ideas.</p>
+      <p class="event-source">Source: Epstein II</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">May 2012</div>
+    <div class="event-gutter"><div class="event-dot dot-intel"></div><div class="event-line"></div></div>
+    <div class="event-card cat-intel">
+      <span class="event-tag tag-intel">Intelligence</span>
+      <p class="event-title">Package for sitting Israeli Defence Minister relabelled under a cover name</p>
+      <p class="event-desc">Staff email while Barak is serving as Defence Minister: "There is a package in the oval office on the coffee table marked for Ehud Barak. Can someone please put it in a shopping bag and label the bag for 'Judith Tiomkin' and drop the bag off at 880 Fifth Ave." A package for a sitting Defence Minister relabelled under a cover name and hand-delivered to a Manhattan address two blocks from Epstein's townhouse.</p>
+      <p class="event-source">Source: Epstein III</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Aug 2012</div>
+    <div class="event-gutter"><div class="event-dot dot-currency"></div><div class="event-line"></div></div>
+    <div class="event-card cat-currency">
+      <span class="event-tag tag-currency">Digital currency</span>
+      <p class="event-title">WEF transparency problem; Boris Nikolic recommends breaking from WEF entirely</p>
+      <p class="event-desc">Adviser explains: WEF (World Economic Forum) Young Global Leaders won't accept funding without disclosure of its source — and Epstein is a registered sex offender. Boris Nikolic (Gates's chief science and technology adviser) recommends separating the initiative from the WEF entirely: "Keeping it separately would be better — that would give you more flexibility and allow you to invite some interesting people that did work in this area (Philip Rosedale, bitcoin guys etc.) in addition to a few YGLs (Young Global Leaders)."</p>
+      <p class="event-source">Source: Epstein II</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Sep 2012</div>
+    <div class="event-gutter"><div class="event-dot dot-currency"></div><div class="event-line"></div></div>
+    <div class="event-card cat-currency">
+      <span class="event-tag tag-currency">Digital currency</span>
+      <p class="event-title">Epstein commissions Jem Bendell to "revamp the financial system" — outside WEF, under Chatham House rules</p>
+      <p class="event-desc">Bendell — a WEF Young Global Leader just appointed for currency innovation — is recruited mid-session at the WEF and agrees within days. Terms: 15 world experts convening under complete anonymity, Epstein funding project proposals that emerge from the dialogue, Bendell fronting as the visible organiser while identifying Epstein only as "a private philanthropist." Objective: "new monetary or exchange systems that promote sustainable development." Larry Summers named as a selector of funded project proposals. Three years before the UN General Assembly adopts the seventeen Sustainable Development Goals in 2015, sustainable development is already being established as the ethical framework that will define what a compliant transaction looks like. ESC's argument is that the SDGs don't constrain the architecture — they authorise it: seventeen goals no decent person can oppose, providing the moral shield that makes the conditionality politically untouchable.</p>
+      <p class="event-source">Source: Epstein / Epstein II</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Sep 2012</div>
+    <div class="event-gutter"><div class="event-dot dot-currency"></div><div class="event-line"></div></div>
+    <div class="event-card cat-currency">
+      <span class="event-tag tag-currency">Digital currency</span>
+      <p class="event-title">Epstein challenges Bendell: how does tax get paid in alternative currency systems?</p>
+      <p class="event-desc">"I do not see how taxes are paid in any of these systems so far. In most of these structures, exchanges take place, and no one gets dollars or govt acceptance scripts to pay the govt tax. Solution?" Bendell responds: a currency backed by tax acceptance is a currency backed by state power. The question and its answer become the technical foundation for everything that follows — the digital currency strategy document circulating by 2014, the specification Epstein sends Summers in 2016, and the sovereign pitches to Dubai and Saudi Arabia in 2017.</p>
+      <p class="event-source">Source: Epstein II</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<div class="decade-block">
+  <div class="decade-label">2013–2015: Dynastic consolidation and concept escalation</div>
+
+  <div class="event-row">
+    <div class="event-date">Jan 2013</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">Ariane de Rothschild takes strategic guidance from Epstein on dynastic positioning</p>
+      <p class="event-desc">Ariane (future chair of the Edmond de Rothschild Group) writes: "To buy the cousins one day, I have to wait some more. But I keep it on my mind." She requests introductions to Ehud Barak, Larry Summers, and Saul Wurman; asks Epstein to arrange meetings; signs off: "I hope you are well and wish to thank you for your guidance." Epstein routes the introductions: Kissinger Associates vice-chairman Joshua Cooper Ramo for the September New York meeting; Sarkozy's former chief of staff as Rothschild adviser; and French director Michel Hazanavicius to "the Rothschilds house with me and Ehud Barak." Cultural prestige maintained alongside finance and politics.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Mar 2013</div>
+    <div class="event-gutter"><div class="event-dot dot-currency"></div><div class="event-line"></div></div>
+    <div class="event-card cat-currency">
+      <span class="event-tag tag-currency">Digital currency</span>
+      <p class="event-title">Epstein memo to Nikolic: "DAF, social good bonds (new uk concept), govt approved special gates bonds"</p>
+      <p class="event-desc">Strategic memo listing the components he is tracking across US and UK simultaneously: donor-advised funds, structured giving, social good bonds (the world's first social impact bond launched at HMP Peterborough, UK, in 2010; Cameron establishes Big Society Capital in 2012), and a proposed government-endorsed bond instrument branded to Gates. The conditionality stack: impact investing conditions the fund; social good bonds condition the instrument; programmable digital currency conditions the individual transaction. All three being assembled in parallel.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">May 2013</div>
+    <div class="event-gutter"><div class="event-dot dot-intel"></div><div class="event-line"></div></div>
+    <div class="event-card cat-intel">
+      <span class="event-tag tag-intel">Intelligence</span>
+      <p class="event-title">Barak to Epstein at 1 AM: "Jeff, pl don't share the info with any of our friends"</p>
+      <p class="event-desc">Whatever Barak has shared is restricted even within the inner network that includes Summers, Nikolic, and Gates. Epstein confirms receipt, then immediately pivots: "I think you should let Putin know you will be in Moscow. See if he wants private time." Drop Site News later confirms this was part of a covert Israeli–Russia backchannel during the Syrian civil war — an attempt to persuade the Kremlin to abandon Assad, a major Israeli national security priority that could not run through official channels without contradicting stated American policy.</p>
+      <p class="event-source">Source: Epstein III</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Apr 2013</div>
+    <div class="event-gutter"><div class="event-dot dot-currency"></div><div class="event-line"></div></div>
+    <div class="event-card cat-currency">
+      <span class="event-tag tag-currency">Digital currency</span>
+      <p class="event-title">"Creating a new social good currency" — Epstein to Branson; Branson replies within two days</p>
+      <p class="event-desc">"Creating a new social good currency (similar to the creation of airline mile awards, special drawing rights etc) would be the most disruptive of all advances. The financial system has outgrown its purpose." Branson: "Would love to explore this. If I may, I'll ask the Chairman of the Virgin Group to talk to you about it" — CC'ing Peter Norris, former head of Barings Securities and former director of the London Stock Exchange. Airline miles are loyalty currencies with conditional redemption. ESC: the BIS Innovation Hub now calls this "purpose-bound money."</p>
+      <p class="event-source">Source: Epstein / Epstein II</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Jun 2013</div>
+    <div class="event-gutter"><div class="event-dot dot-finance"></div><div class="event-line"></div></div>
+    <div class="event-card cat-finance">
+      <span class="event-tag tag-finance">Finance</span>
+      <p class="event-title">Cameron endorses social impact investment at G8; three-jurisdiction alignment complete</p>
+      <p class="event-desc">"Impact investing" (US, Rockefeller Foundation coinage, 2007), "blended finance" (UN development frameworks), and "social impact investment" (UK, G8 2013) become officially the same concept across three jurisdictions. The vehicle Epstein designed with JPMorgan's most senior executives in 2011 is now state-endorsed policy.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Jul 2014</div>
+    <div class="event-gutter"><div class="event-dot dot-personnel"></div><div class="event-line"></div></div>
+    <div class="event-card cat-personnel">
+      <span class="event-tag tag-personnel">Personnel</span>
+      <p class="event-title">Epstein commissions Summers to write WEF Young Global Leader letter for Nicole Junkermann</p>
+      <p class="event-desc">Epstein drafts a reference letter recommending Junkermann for the WEF YGL programme and sends it to Summers. Summers replies: "Needs work. Sounds like her not me. Send me a bio and I'll draft." Fifteen days later, Summers sends the finished letter: "I'm delighted to recommend Nicole Junkermann as a Young Global Leader." Junkermann becomes a YGL, from which position she is later appointed to the board of NHS Digital — the body managing the UK's national health data infrastructure.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Jun 2014</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">Wyler to Epstein: "I know you don't care about the social good, but you can have fun and make money as well"</p>
+      <p class="event-desc">Greg Wyler, founder of OneWeb (the satellite internet constellation providing the physical connectivity infrastructure the entire digital finance architecture requires) and O3b Networks ("Other 3 Billion"), makes the operating principle explicit: the "social good" framing is understood by network participants as a commercial mechanism, not a personal conviction.</p>
+      <p class="event-source">Source: Epstein / Epstein III</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Oct 2014</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">Epstein edits Ruemmler's statement declining US Attorney General nomination</p>
+      <p class="event-desc">Kathryn Ruemmler — former White House Counsel, Obama's preferred candidate to replace Eric Holder as AG (Attorney General) — emails Epstein: "Draft statement. Thoughts?" He advises adding "I believe" and "United States" before Attorney General for how it will read in international news reports. She appears in over 300 emails (sender in 135+), calls him "wonderful Jeffrey," says "I adore him," and he books and pays for her first-class travel to Europe. She will be named backup executor of his will in 2019. She subsequently served as CLO (Chief Legal Officer) and General Counsel of Goldman Sachs from 2020, before resigning in February 2026 following the DOJ document releases, which revealed emails in which she called Epstein "Uncle Jeffrey" and in which Epstein is shown calling her the night of his 2019 arrest. She subsequently agreed to testify before the House Oversight Committee.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Oct 2015</div>
+    <div class="event-gutter"><div class="event-dot dot-finance"></div><div class="event-line"></div></div>
+    <div class="event-card cat-finance">
+      <span class="event-tag tag-finance">Finance</span>
+      <p class="event-title">$25 million contract: Epstein's Southern Trust and the Edmond de Rothschild Group</p>
+      <p class="event-desc">For "risk analysis" and "the application and use of certain algorithms." Payment due within three days of the Rothschild Group completing its payment to the US Department of Justice. Signed by Ariane de Rothschild. ESC's reading: the contract documents a three-tier chain of command — Jacob Rothschild at the top initiating through family governance letters; Ariane in the middle forwarding every significant Jacob communication to Epstein; Epstein below managing operations downward to Barak, Summers, and the network. The contract is not evidence of corruption: it is one documented instance within a continuous chain of command.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<div class="decade-block">
+  <div class="decade-label">2013–2015: The threat vector</div>
+
+  <div class="event-row">
+    <div class="event-date">c. 2013–14</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">Epstein excluded from Gates fund fee; composes draft threat documents — unverified whether sent</p>
+      <p class="event-desc">After being cut out of the Gates Foundation/JPMorgan fund structure when they declined to pay his proposed fee of 0.3% — approximately $30 million on $10 billion — Epstein composes two draft emails. The first contains allegations about Gates's personal conduct. Whether it was sent is unverified; a Gates spokesperson called the claims "absolutely absurd and completely false." The second is more significant: a draft resignation letter written in the voice of Boris Nikolic — Gates's former chief science and technology adviser — appearing to confess to complicity in personal misconduct. Whether this was sent is also unverified. ESC's reading: Epstein could write convincingly in Nikolic's voice because he understood the complicity structure in sufficient detail to fabricate a credible confession. The drafts may or may not have been sent — but their existence demonstrates that the routing function could become a threat vector the moment the network denied him something he wanted. The same knowledge that made him useful made him dangerous.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<div class="decade-block">
+  <div class="decade-label">2016–2017: Sovereign pitches and regulatory placement</div>
+
+  <div class="event-row">
+    <div class="event-date">Feb 2016</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">Epstein to Thiel: "I represent the Rothschilds"</p>
+      <p class="event-desc">"As you probably know I represent the Rothschilds. I was hoping to figure out a way for the bank that has 160b in mgmt can do something in tech. Best client list in the world, prehistoric products." Not that he knows the Rothschilds — that he represents them. An emissary, not an employee. Thiel proposes meeting "sometime in NYC or on island." The same month, Epstein tells Thiel that Larry Summers "is now on board with rethinking the financial system, digital currency etc. He will join with us in concocting a plan. Fun."</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Apr 2016</div>
+    <div class="event-gutter"><div class="event-dot dot-currency"></div><div class="event-line"></div></div>
+    <div class="event-card cat-currency">
+      <span class="event-tag tag-currency">Digital currency</span>
+      <p class="event-title">Epstein sends Summers the full digital currency specification; Summers replies in 75 minutes</p>
+      <p class="event-desc">Blockchain, zero-knowledge proof, Byzantine generals — the technical components. Then the deployment strategy: "Might be useful to think of certain US aid programs paid in digital currency form… every coin has a serial number… the first use could be transparent charity related stuff." Aid disbursement as the entry vector — no one objects to surveillance when it is called transparency. Summers: "Got it. If I can't get current regime fixed I will fix." Every element is now present in the BIS purpose-bound money architecture: tokenisation at unit level, full transaction traceability from issuance to endpoint, aid as the first use case, charity as the door.</p>
+      <p class="event-source">Source: Epstein / Epstein II</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Aug 2016</div>
+    <div class="event-gutter"><div class="event-dot dot-intel"></div><div class="event-line"></div></div>
+    <div class="event-card cat-intel">
+      <span class="event-tag tag-intel">Intelligence</span>
+      <p class="event-title">Epstein invites Russia's UN ambassador to dinner with Barak and Trump's Middle East operative</p>
+      <p class="event-desc">Email to Vitaly Churkin (Russia's Permanent Representative to the UN): "Don't know if you have any interest. Ehud Barak and Tom Barrack at house tomorw. You are always welcome." Eleven weeks before the 2016 election: American political-intelligence (Barrack, who would chair Trump's inaugural committee and later become Ambassador to Turkey), Israeli military-intelligence (Barak), and Russian diplomatic-intelligence (Churkin, who died suddenly in New York five months later) at one table.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Aug–Oct 2016</div>
+    <div class="event-gutter"><div class="event-dot dot-currency"></div><div class="event-line"></div></div>
+    <div class="event-card cat-currency">
+      <span class="event-tag tag-currency">Digital currency</span>
+      <p class="event-title">Epstein pitches Saudi Arabia on its own digital currency</p>
+      <p class="event-desc">"Saudi can have its own digital currency and lead the world." By October 2016, elaborates into two currencies: a physical Sharia currency for internal Muslim use and a Sharia-compliant digital currency modelled on Bitcoin's architecture. "I have spoken to some of the founders of Bitcoin who are very excited." The concept integrates Islamic finance principles with programmable money.</p>
+      <p class="event-source">Source: Epstein II</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Dec 2016</div>
+    <div class="event-gutter"><div class="event-dot dot-research"></div><div class="event-line"></div></div>
+    <div class="event-card cat-research">
+      <span class="event-tag tag-research">Research</span>
+      <p class="event-title">Bach emails Epstein: "Kissinger killed the Chilean experiment of building a cybernetic economy"</p>
+      <p class="event-desc">Long assessment of systemic governance: previous ideological control systems failed because they lacked the feedback mechanisms that cybernetics provides. AI offers the update. "If we accept that the universe and everything in it is fundamentally computational… we get a unified frame of reference that goes beyond the reach of every previous theory in history. This can allow us to build an API for integrating all fields of knowledge and control." Six months later, Brockman writes to Epstein: "Cybernetics never went away: it came to be everything." The science of control systems that Kissinger killed in Chile is being rehabilitated — through AI, through this network.</p>
+      <p class="event-source">Source: Maxwell / Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Jul 2017</div>
+    <div class="event-gutter"><div class="event-dot dot-currency"></div><div class="event-line"></div></div>
+    <div class="event-card cat-currency">
+      <span class="event-tag tag-currency">Digital currency</span>
+      <p class="event-title">Epstein pitches Dubai on sovereign digital currency; DP World proposed as issuance vehicle</p>
+      <p class="event-desc">"The Mongolians have asked me to create a digital currency for their country, as bitcoin has no sovereign guarantee, nor do any of the others. It can't be a 'currency.' I wondered whether Dubai should issue one, instead of Mongolia." Sultan bin Sulayem replies the same day. Two days later Epstein: "Dubai should back the digital currency and beat the rest of the world in making it a real currency." Within three days, bin Sulayem volunteers DP World (80% Dubai government-owned, one of the world's largest port and logistics operators) as the issuance vehicle and asks Epstein to prepare briefing materials for Sheikh Mohammed bin Rashid Al Maktoum, the Ruler of Dubai. Epstein's critique of Bitcoin — no sovereign backing, therefore "it can't be a 'currency'" — is precisely the argument the BIS has made in every report since 2018 distinguishing CBDCs (Central Bank Digital Currencies) from private cryptocurrency. He articulates the central bank consensus position before the BIS Innovation Hub exists, two years before the People's Bank of China begins its digital yuan pilot.</p>
+      <p class="event-source">Source: Epstein / Epstein II</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<div class="decade-block">
+  <div class="decade-label">2018–2019: Convergence and termination</div>
+
+  <div class="event-row">
+    <div class="event-date">4 May 2018</div>
+    <div class="event-gutter"><div class="event-dot dot-research"></div><div class="event-line"></div></div>
+    <div class="event-card cat-research">
+      <span class="event-tag tag-research">Research</span>
+      <p class="event-title">Sunday afternoon: Nowak, Virza, Bach, Summers, and Gary Gensler (TBD) all scheduled at Epstein's</p>
+      <p class="event-desc">Scheduling document: Martin Nowak (evolutionary dynamics, Harvard) 10:15 AM; Joi Ito and confirmed researchers including Madars Virza — Latvian cryptographer whose work on zero-knowledge proofs is foundational to privacy-preserving digital currency verification — 11:30 AM to 3 PM; Joscha Bach 3 PM; dinner with Larry Summers at Nowak's institute 6 PM. Listed as TBD: Gary Gensler, identified by his affiliation with MIT's Digital Currency Initiative. Three years later, Gensler is appointed Chairman of the SEC by Biden and launches the most aggressive US regulatory campaign against private cryptocurrency, consistently arguing that digital assets without sovereign backing require state oversight — the same argument Epstein had been making since 2017. Virza co-developed the zk-SNARK cryptographic proof system — the "zero knowledge proof" Epstein had described to Summers two years earlier as the certification mechanism for a tokenised currency. AI research, zero-knowledge cryptography, digital currency regulation, evolutionary dynamics, and the former Treasury Secretary who received the tokenisation specification: all convened in one afternoon, at the institute Epstein's money built, fourteen months before his arrest.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Early 2019</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">Epstein–Bannon interview recorded at Manhattan townhouse</p>
+      <p class="event-desc">Long-form interview for a rehabilitation documentary. Epstein describes Rockefeller's personal mentorship, Trilateral Commission membership, the structure of fractional reserve banking, and advising Treasury from his prison cell. He confirms operating on two phones between Bear Stearns and JPMorgan during the 2008 crisis. Bannon asks six times whether this made Epstein feel remorse; Epstein replies that he had a telephone, so it made no difference where he was. ESC's analysis: each time Epstein opens a thread connecting to the system he helped build, Bannon pulls him back to the jail cell. The architecture disappears behind the persecution narrative.</p>
+      <p class="event-source">Source: Bannon interview</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Jan 2019</div>
+    <div class="event-gutter"><div class="event-dot dot-personnel"></div><div class="event-line"></div></div>
+    <div class="event-card cat-personnel">
+      <span class="event-tag tag-personnel">Personnel</span>
+      <p class="event-title">Ruemmler named backup executor of Epstein's will</p>
+      <p class="event-desc">Named in the January 2019 draft. She had called him "wonderful Jeffrey" and "I adore him" in 2015 correspondence; he booked and paid for her first-class travel to Europe. A CNN analysis of privilege logs found her in 300+ emails, listed as sender in 135. Epstein called her "my great defender." She subsequently served as CLO and General Counsel of Goldman Sachs from 2020, before resigning in February 2026 following the DOJ document releases, which revealed emails in which she called Epstein "Uncle Jeffrey" and in which Epstein is shown calling her the night of his 2019 arrest. She subsequently agreed to testify before the House Oversight Committee.</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">29 Jul 2019</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">Epstein's lawyers raise the possibility of cooperation with FBI and SDNY</p>
+      <p class="event-desc">FBI Criminal Investigative Division document (classified UNCLASSIFIED//LES, approved 17 July 2024): lawyers "in very general terms, discussed the possibility of a resolution of the case, and the possibility of the defendant's cooperation." SDNY (Southern District of New York) replies: contact them if Epstein is "prepared to accept responsibility for his conduct and/or they had a specific proposal for a resolution." ESC: "A cooperating Epstein would not have been a peripheral witness exposing one connection. He would have been the routing table documenting itself — every introduction, every strategic instruction, every intelligence flow, every career he sequenced, every deal he blocked, mapped from the only position that saw all of them simultaneously."</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">10 Aug 2019</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">Epstein found dead at the Metropolitan Correctional Center</p>
+      <p class="event-desc">ESC: "Whether he killed himself, was killed, or — as some claim — was moved beyond public reach, the network outcome was identical: the routing table became permanently inaccessible. But it didn't matter. By 2019, every thread Epstein had been routing was institutionalised: AI classification was operational at the BIS through Projects AISE, Gaia, and Aurora; CBDC development was being coordinated through Projects Helvetia and Tourbillon; impact investing was the standard architecture for development finance; the regulatory positions were being staffed (Gensler moved from Epstein's TBD Sunday schedule to SEC Chairman); and the personnel were placed (Walker at the World Bank, Ruemmler heading to Goldman Sachs). The system does not need a switchboard operator once the wiring is in the walls."</p>
+      <p class="event-source">Source: Epstein</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<div class="decade-block">
+  <div class="decade-label">2023–2026: Documentation and analysis</div>
+
+  <div class="event-row">
+    <div class="event-date">Jul 2023</div>
+    <div class="event-gutter"><div class="event-dot dot-finance"></div><div class="event-line"></div></div>
+    <div class="event-card cat-finance">
+      <span class="event-tag tag-finance">Finance</span>
+      <p class="event-title">JPMorgan files Exhibit 144 in Epstein victims' litigation</p>
+      <p class="event-desc">A 23-page internal compliance summary of the bank's relationship with Epstein, compiled from internal emails between Epstein and senior JPMorgan executives. Filed to assess institutional exposure in a sex trafficking facilitation lawsuit (Case 1:22-cv-10904-JSR). ESC's analysis: it reads, unintentionally, as independent corroboration of every major claim in the Epstein series — from the JPMorgan side of the correspondence. JPMorgan settles for $290 million. A Senate Finance Committee memorandum based on further unsealed records provides a third independent corroborating source. Three archives produced by different legal processes, compiled by different lawyers, for different purposes: they interlock almost perfectly.</p>
+      <p class="event-source">Source: Switchboard Operator</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">2025–26</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">DOJ releases 6 million+ pages of Epstein correspondence in tranches</p>
+      <p class="event-desc">Releases in 2025 and 2026 through EFTA proceedings and DOJ document releases provide the primary source base for ESC's entire series. The January 30, 2026 tranche of over 3 million pages establishes the Ehud Barak protocols and the Prince Andrew channel in documentary detail. Miroslav Lajčák — Slovak Foreign Minister, President of the 72nd UN General Assembly — resigns as Slovakia's national security adviser on 31 January 2026, the day after that DOJ release. His name appears more than 300 times across the documents.</p>
+      <p class="event-source">Source: All articles</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Feb 2026</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">ESC publishes Epstein, Epstein II, Epstein III, Clearing Epstein, Epstein's Seven</p>
+      <p class="event-desc">The core analytical series drawing exclusively on the DOJ document releases. <em>Epstein</em> (6 Feb) establishes the switchboard operator thesis and traces the JPMorgan fund design, the Rothschild chain of command, and the digital currency specification to Summers. <em>Epstein II</em> (9 Feb) follows the digital currency thread from the Bendell commission through the 'Thoughts on Bitcoin' strategic framework to the Dubai and Saudi sovereign pitches. <em>Epstein III</em> (11 Feb) documents the Barak protocols, the Prince Andrew intelligence channel, and the Yoni Koren residency at Epstein's apartment. <em>Epstein's Seven</em> (27 Feb) maps the seven 2009 research gatherings to the institutional architecture subsequently built. <em>Clearing Epstein</em> (23 Feb) diagnoses the media selection function that omits the structural analysis in favour of scandal.</p>
+      <p class="event-source">Source: All articles</p>
+    </div>
+  </div>
+
+  <div class="event-row">
+    <div class="event-date">Mar 2026</div>
+    <div class="event-gutter"><div class="event-dot dot-network"></div><div class="event-line"></div></div>
+    <div class="event-card cat-network">
+      <span class="event-tag tag-network">Network</span>
+      <p class="event-title">Maxwell, Switchboard Operator, Bannon interview analysis published</p>
+      <p class="event-desc"><em>Maxwell</em> (4 Mar) traces the intellectual lineage from Pergamon Press's cybernetics and systems theory catalogue through the Santa Fe Institute to the Epstein-funded AI researchers — establishing Robert Maxwell as the publisher of the complete governance toolkit his daughter's partner would later operationalise. <em>Switchboard Operator</em> (18 Mar) walks through JPMorgan Exhibit 144 line by line, showing how the bank's own internal compliance review independently confirms the entire series. <em>The Epstein/Bannon Interview</em> (16 Mar) analyses the rehabilitation documentary transcript: Bannon pulls Epstein back to the jail cell each time Epstein opens a thread connecting to the architecture he helped build. The article argues this is the information clearinghouse function in operation — real documents, accurate quotation, a conclusion that goes nowhere near the architecture.</p>
+      <p class="event-source">Source: Maxwell / Switchboard Operator / Bannon interview</p>
+    </div>
+  </div>
+</div>
+
+<footer class="pub-footer">
+  <p><strong>Sources:</strong> All events are drawn from primary correspondence cited in ESC's eight articles at <a href="https://escapekey.substack.com">escapekey.substack.com</a>. Correspondence referenced is from DOJ document releases (2025–2026 tranches), JPMorgan Exhibit 144 (Case 1:22-cv-10904-JSR), and Senate Finance Committee documents. Article publication dates: <em>Epstein</em> (6 Feb 2026), <em>Epstein II</em> (9 Feb), <em>Epstein III</em> (11 Feb), <em>Epstein's Seven</em> (27 Feb), <em>Clearing Epstein</em> (23 Feb), <em>Maxwell</em> (4 Mar), <em>The Epstein/Bannon Interview</em> (16 Mar), <em>Switchboard Operator</em> (18 Mar).</p>
+  <p style="margin-top:.6rem;">Compiled June 2026. This document is a reading guide and reference index, not an independent investigation.</p>
+</footer>
+
+</body>
+</html>
